@@ -1,6 +1,6 @@
 // Opens the site locally at http://localhost:4173 . Run: node serve.js
 const http = require('http'), fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..', 'website');
-const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' };
+const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.xml': 'application/xml', '.txt': 'text/plain' };
 http.createServer((q, s) => {
   const f = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f)) { s.writeHead(404); return s.end('Not found'); }

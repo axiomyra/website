@@ -6,12 +6,23 @@ const menu = $('menu'), nav = document.querySelector('nav');
 const open = v => { nav.classList.toggle('show', v); menu.setAttribute('aria-expanded', v); };
 menu.addEventListener('click', () => open(!nav.classList.contains('show')));
 nav.addEventListener('click', () => open(false));
-addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('show')) { open(false); menu.focus(); } });
 
 // cards that lean towards the pointer
 if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) all('.tilt').forEach(c => {
-  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateZ(18px)`; });
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); c.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateZ(18px)`; });
   c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+});
+
+// project films: one plays at a time, and it stops when it leaves the screen
+const clips = [...all('.clip')], leave = 'IntersectionObserver' in window && new IntersectionObserver(l => l.forEach(e => { if (!e.isIntersecting) e.target.querySelector('video').pause(); }));
+clips.forEach(c => {
+  const v = c.querySelector('video'), b = c.querySelector('.play'), name = b.getAttribute('aria-label').replace(/^Play /, '');
+  const show = on => { c.classList.toggle('on', on); b.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + name); };
+  b.addEventListener('click', () => { if (!v.paused) return v.pause(); clips.forEach(o => o !== c && o.querySelector('video').pause()); v.play().catch(() => show(false)); });
+  v.addEventListener('play', () => show(true)); v.addEventListener('pause', () => show(false));
+  v.addEventListener('ended', () => { show(false); v.load(); });
+  if (leave) leave.observe(c);
 });
 
 // project brief: opens in the visitor's own email app; this page sends nothing
@@ -25,13 +36,17 @@ if (form) {
   form.addEventListener('input', () => write(Object.fromEntries(IDS.map(i => [i, $(i).value]))));
   const text = () => [['Name', 'name'], ['What I need', 'need'], ['Deadline', 'when'], ['Budget', 'budget']]
     .filter(([, id]) => $(id).value.trim()).map(([label, id]) => `${label}: ${$(id).value.trim()}`).join('\r\n') + '\r\n\r\n' + $('about').value.trim();
+  const SAY = { name: 'Add your name so we know who to reply to.', about: 'Tell us a little about the project.' };
+  const check = id => { const bad = !$(id).value.trim(); $(id + '-err').textContent = bad ? SAY[id] : ''; $(id).setAttribute('aria-invalid', bad); return !bad; };
+  const valid = () => { const bad = Object.keys(SAY).filter(id => !check(id)); if (bad[0]) $(bad[0]).focus(); return !bad.length; };
+  Object.keys(SAY).forEach(id => $(id).addEventListener('input', () => { if ($(id + '-err').textContent) check(id); }));
   form.addEventListener('submit', e => {
-    e.preventDefault();
+    e.preventDefault(); if (!valid()) return;
     location.href = `mailto:axiomyra@gmail.com?subject=${encodeURIComponent('Project enquiry: ' + $('need').value)}&body=${encodeURIComponent(text())}`;
     $('note').textContent = 'Press send in your email app. If nothing opened, copy the brief and email it to axiomyra@gmail.com.';
   });
   $('copy').addEventListener('click', async () => {
-    if (!form.reportValidity()) return;
+    if (!valid()) return;
     try { await navigator.clipboard.writeText(text()); $('note').textContent = 'Copied. Paste it into an email to axiomyra@gmail.com.'; }
     catch { $('note').textContent = 'Copying was blocked. Please email axiomyra@gmail.com directly.'; }
   });

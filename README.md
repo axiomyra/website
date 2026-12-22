@@ -18,6 +18,10 @@ The company website of Axiomyra, with an animated 3D opening and five working de
 
 The demos use sample businesses and sample data. They are not client projects.
 
+## Open source projects
+
+The site also shows five free projects with short films: [Login Guard](https://github.com/axiomyra/login-guard), [Route Planner](https://github.com/axiomyra/route-planner), [Ask Docs](https://github.com/axiomyra/ask-docs), [Green Watch](https://github.com/axiomyra/green-watch) and [Neural Playground](https://github.com/axiomyra/neural-playground).
+
 ## How it is built
 
 - Plain HTML, CSS and JavaScript, with no framework
@@ -32,6 +36,7 @@ The demos use sample businesses and sample data. They are not client projects.
 |---|---|
 | `website/` | The finished site, ready to host anywhere |
 | `website-source/build.js` | Writes the five HTML pages |
+| `website-source/media.js` | Makes the web copies of the project videos and the sharing picture |
 | `website-source/serve.js` | Opens the site on your own computer |
 
 ## Run it on your computer
