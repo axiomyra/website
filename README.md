@@ -1,10 +1,10 @@
 # Axiomyra website
 
-The company website of Axiomyra, with an animated 3D opening and five working demos.
+The company website of Axiomyra, designed as a metro map: six service areas are six lines, 22 departments are 22 stations. It has a 3D opening and five working demos.
 
 **Live site:** https://www.axiomyra.workers.dev
 
-![Axiomyra](website/media/teaser.jpg)
+![Axiomyra](website/media/share.jpg)
 
 ## Demos you can try
 
@@ -20,7 +20,7 @@ The demos use sample businesses and sample data. They are not client projects.
 
 ## Open source projects
 
-The site also shows five free projects with short films: [Login Guard](https://github.com/axiomyra/login-guard), [Route Planner](https://github.com/axiomyra/route-planner), [Ask Docs](https://github.com/axiomyra/ask-docs), [Green Watch](https://github.com/axiomyra/green-watch) and [Neural Playground](https://github.com/axiomyra/neural-playground).
+The site also shows six free projects: [Flood Lab](https://github.com/axiomyra/flood-lab), [Login Guard](https://github.com/axiomyra/login-guard), [Route Planner](https://github.com/axiomyra/route-planner), [Ask Docs](https://github.com/axiomyra/ask-docs), [Green Watch](https://github.com/axiomyra/green-watch) and [Neural Playground](https://github.com/axiomyra/neural-playground).
 
 ## How it is built
 
@@ -36,7 +36,8 @@ The site also shows five free projects with short films: [Login Guard](https://g
 |---|---|
 | `website/` | The finished site, ready to host anywhere |
 | `website-source/build.js` | Writes the five HTML pages |
-| `website-source/media.js` | Makes the web copies of the project videos and the sharing picture |
+| `website-source/media.js` | Makes the web copies of the project videos |
+| `website-source/shots.js` | Takes the project pictures and the sharing picture |
 | `website-source/serve.js` | Opens the site on your own computer |
 
 ## Run it on your computer

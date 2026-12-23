@@ -4,7 +4,7 @@ const { execFileSync } = require('child_process'), fs = require('fs'), path = re
 const ROOT = path.join(__dirname, '..'), REPO = 'repos/axiomyra/website', WHO = { name: 'Axiomyra', email: 'axiomyra@users.noreply.github.com' };
 const gh = (args, body) => JSON.parse(execFileSync('gh', ['api', ...args, ...(body ? ['--input', '-'] : [])], { input: body ? JSON.stringify(body) : undefined, encoding: 'utf8', maxBuffer: 1e8 }));
 const walk = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
-const list = [['README.md', 'website-source/README.md'], ...['build.js', 'serve.js', 'media.js', 'share.html', 'github.js'].map(f => ['website-source/' + f, 'website-source/' + f]), ...walk('website').map(f => [f, f])];
+const list = [['README.md', 'website-source/README.md'], ...['build.js', 'serve.js', 'media.js', 'shots.js', 'share.html', 'github.js'].map(f => ['website-source/' + f, 'website-source/' + f]), ...walk('website').map(f => [f, f])];
 const sha = b => crypto.createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex');
 const branch = gh([REPO]).default_branch, head = gh([`${REPO}/git/ref/heads/${branch}`]).object.sha, base = gh([`${REPO}/git/commits/${head}`]).tree.sha;
 const have = Object.fromEntries(gh([`${REPO}/git/trees/${base}?recursive=1`]).tree.map(t => [t.path, t.sha]));

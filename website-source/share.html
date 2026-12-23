@@ -1,12 +1,13 @@
 <!DOCTYPE html><meta charset="utf-8">
-<!-- The picture shown when a page is shared. media.js photographs it at 1200 x 630. -->
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600&family=Space+Grotesk:wght@500&display=block" rel="stylesheet">
+<!-- The picture shown when a page is shared. shots.js adds the metro map and photographs it at 1200 x 630. -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&display=block" rel="stylesheet">
 <style>
-body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;color:#EEEDFE;background:radial-gradient(circle at 80% 45%,#3C3489 0,#26215C 42%,#17133F 85%);font:500 30px/1.4 'Space Grotesk',sans-serif}
-div{position:absolute;left:80px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center}
-h1{font:600 84px/1.04 Syne,sans-serif;letter-spacing:-.02em;margin:0 0 28px}
-p{margin:0}b{font:600 40px/1 Syne,sans-serif;margin-bottom:44px;color:#5DCAA5}
-svg{position:absolute;right:50px;top:95px;width:440px}
+body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:#fff;color:#111;font:600 27px/1.35 Figtree,sans-serif}
+div{position:absolute;left:64px;top:0;bottom:0;width:500px;display:flex;flex-direction:column;justify-content:center}
+h1{font-weight:800;font-size:82px;line-height:.95;letter-spacing:-.04em;margin:0 0 26px}
+p{margin:0}b{font-weight:800;font-size:40px;line-height:1;letter-spacing:-.04em;margin-bottom:40px}
+.map{position:absolute;left:470px;top:50%;width:960px;transform:translateY(-50%)}
+div{z-index:1}
 </style>
+<!--map-->
 <div><b>axiomyra</b><h1>Big ideas, built by one company</h1><p>AI, software, maps, cloud, design and marketing</p></div>
-<svg viewBox="0 0 100 100"><path d="M16 84L50 18L84 84" fill="none" stroke="#EEEDFE" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="70" r="10" fill="#5DCAA5"/></svg>

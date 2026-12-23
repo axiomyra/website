@@ -33,9 +33,9 @@ try {
   const T = THREE, canvas = el('shop3d'), gl = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
   gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .1, 50); cam.position.set(0, 2.6, 9); cam.lookAt(0, 1.45, 0);
-  scene.add(new T.HemisphereLight(0xEEEDFE, 0x26215C, 1.6));
+  scene.add(new T.HemisphereLight(0xFFFFFF, 0x777777, 1.7));
   const sun = new T.DirectionalLight(0xffffff, 2.4); sun.position.set(-4, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); scene.add(sun);
-  const lamp = new T.Group(), paint = new T.MeshPhysicalMaterial({ color: 0x5DCAA5, roughness: .35, clearcoat: .7, side: T.DoubleSide }), brass = new T.MeshStandardMaterial({ color: 0xE9C98A, metalness: .75, roughness: .3 });
+  const lamp = new T.Group(), paint = new T.MeshPhysicalMaterial({ color: 0xE6261F, roughness: .35, clearcoat: .7, side: T.DoubleSide }), brass = new T.MeshStandardMaterial({ color: 0xE9C98A, metalness: .75, roughness: .3 });
   const put = (g, m, x, y, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; lamp.add(o); return o; };
   put(new T.CylinderGeometry(.92, 1, .18, 64), paint, 0, .09);
   const rod = (a, b) => { const A = new T.Vector3(...a), d = new T.Vector3(...b).sub(A), o = put(new T.CylinderGeometry(.055, .055, d.length(), 20), brass, 0, 0); o.position.copy(A).addScaledVector(d, .5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); };
@@ -46,7 +46,7 @@ try {
   const bulbMat = new T.MeshStandardMaterial({ color: 0xFFF3D6, emissive: 0xFFD98A, emissiveIntensity: 1.6 }), bulb = new T.Mesh(new T.SphereGeometry(.2, 24, 18), bulbMat); bulb.position.y = -.5; head.add(bulb);
   const glow = new T.PointLight(0xFFD08A, 26, 9); glow.position.y = -.75; head.add(glow);
   scene.add(lamp);
-  const floor = new T.Mesh(new T.CircleGeometry(2.7, 80), new T.MeshStandardMaterial({ color: 0x4A419E, roughness: .9 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const floor = new T.Mesh(new T.CircleGeometry(2.7, 80), new T.MeshStandardMaterial({ color: 0xFFFFFF, roughness: .9 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   let turn = -.45, vel = .25, drag = null, seen = false, frame = 0, last = 0;
   const draw = () => { lamp.rotation.y = turn; gl.render(scene, cam); };
   const loop = t => { const dt = Math.min(.05, (t - last) / 1000); last = t; if (drag === null && !calm.matches) turn += vel * dt; draw(); frame = seen && !document.hidden ? requestAnimationFrame(loop) : 0; };
@@ -86,7 +86,7 @@ function picture(y, look) {
   q.putImageData(im, 0, 0); return pics[id] = c;
 }
 let look = 'photo';
-function show() { const x = Math.round(W * el('wipe').value / 100); g.drawImage(picture(1, look), 0, 0); if (x > 0) g.drawImage(picture(0, look), 0, 0, x, H, 0, 0, x, H); g.fillStyle = '#EEEDFE'; g.fillRect(x - 1.5, 0, 3, H); }
+function show() { const x = Math.round(W * el('wipe').value / 100); g.drawImage(picture(1, look), 0, 0); if (x > 0) g.drawImage(picture(0, look), 0, 0, x, H, 0, 0, x, H); g.fillStyle = '#FFFFFF'; g.fillRect(x - 1.5, 0, 3, H); }
 el('wipe').addEventListener('input', show);
 el('looks').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; look = b.dataset.look; [...el('looks').children].forEach(x => x.setAttribute('aria-pressed', x === b)); show(); });
 const pct = (y, k) => Math.round(years[y].count[k] / (W * H) * 100);
@@ -116,10 +116,10 @@ function reset() { a = -Math.PI / 2; lane = 1; r = LANE[1]; items = []; next = a
 const at = (ang, rad) => [C + Math.cos(ang) * rad, C + Math.sin(ang) * rad];
 const disc = (p, rad, c) => { g.fillStyle = c; g.beginPath(); g.arc(p[0], p[1], rad, 0, 7); g.fill(); };
 function paint() {
-  g.fillStyle = '#17133F'; g.fillRect(0, 0, S, S); g.lineWidth = 3; g.strokeStyle = '#3C3489'; LANE.forEach(x => { g.beginPath(); g.arc(C, C, x, 0, 7); g.stroke(); });
-  items.forEach(i => { const p = at(i.a, LANE[i.lane]); if (i.good) disc(p, 8, '#5DCAA5'); else { g.save(); g.translate(...p); g.rotate(i.a); g.fillStyle = '#FF8A73'; g.beginPath(); g.roundRect(-13, -13, 26, 26, 6); g.fill(); g.restore(); } });
-  for (let i = 8; i > 0; i--) { g.globalAlpha = .07 * (9 - i); disc(at(a - i * .035, r), 12 - i, '#EEEDFE'); } g.globalAlpha = 1; disc(at(a, r), 13, '#EEEDFE');
-  g.fillStyle = '#EEEDFE'; g.textAlign = 'center'; g.font = '600 54px Syne,sans-serif'; g.fillText(score, C, C + 8); g.font = '500 17px "Space Grotesk",sans-serif';
+  g.fillStyle = '#111111'; g.fillRect(0, 0, S, S); g.lineWidth = 3; g.strokeStyle = '#4A4A4A'; LANE.forEach(x => { g.beginPath(); g.arc(C, C, x, 0, 7); g.stroke(); });
+  items.forEach(i => { const p = at(i.a, LANE[i.lane]); if (i.good) disc(p, 8, '#00C46F'); else { g.save(); g.translate(...p); g.rotate(i.a); g.fillStyle = '#FF4A3D'; g.beginPath(); g.roundRect(-13, -13, 26, 26, 6); g.fill(); g.restore(); } });
+  for (let i = 8; i > 0; i--) { g.globalAlpha = .07 * (9 - i); disc(at(a - i * .035, r), 12 - i, '#FFFFFF'); } g.globalAlpha = 1; disc(at(a, r), 13, '#FFFFFF');
+  g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.font = '800 60px Figtree,sans-serif'; g.fillText(score, C, C + 8); g.font = '600 17px Figtree,sans-serif';
   g.fillText(state === 'play' ? `Best ${best}` : state === 'over' ? 'Tap to try again' : 'Tap to start', C, C + 42);
 }
 function tick(t) {

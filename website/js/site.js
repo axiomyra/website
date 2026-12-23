@@ -14,17 +14,6 @@ if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').match
   c.addEventListener('pointerleave', () => { c.style.transform = ''; });
 });
 
-// project films: one plays at a time, and it stops when it leaves the screen
-const clips = [...all('.clip')], leave = 'IntersectionObserver' in window && new IntersectionObserver(l => l.forEach(e => { if (!e.isIntersecting) e.target.querySelector('video').pause(); }));
-clips.forEach(c => {
-  const v = c.querySelector('video'), b = c.querySelector('.play'), name = b.getAttribute('aria-label').replace(/^Play /, '');
-  const show = on => { c.classList.toggle('on', on); b.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + name); };
-  b.addEventListener('click', () => { if (!v.paused) return v.pause(); clips.forEach(o => o !== c && o.querySelector('video').pause()); v.play().catch(() => show(false)); });
-  v.addEventListener('play', () => show(true)); v.addEventListener('pause', () => show(false));
-  v.addEventListener('ended', () => { show(false); v.load(); });
-  if (leave) leave.observe(c);
-});
-
 // project brief: opens in the visitor's own email app; this page sends nothing
 const KEY = 'axiomyra-brief', IDS = ['name', 'need', 'about', 'when', 'budget'];
 const read = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch { return {}; } };
