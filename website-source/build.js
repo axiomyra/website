@@ -69,18 +69,39 @@ const WORKS = [
   ['game', 'Ring Runner', 'Game development', 'One button, two lanes, and it gets faster.', A('<rect width="400" height="300" fill="#111111"/><circle cx="200" cy="150" r="118" fill="none" stroke="#4A4A4A" stroke-width="5"/><circle cx="200" cy="150" r="76" fill="none" stroke="#4A4A4A" stroke-width="5"/><path d="M96 94A118 118 0 0 1 222 34" fill="none" stroke="#8A8A8A" stroke-width="20" stroke-linecap="round" opacity=".5"/><circle cx="222" cy="34" r="17" fill="#FFFFFF"/><rect x="296" y="112" width="36" height="36" rx="8" fill="#FF4A3D" transform="rotate(12 314 130)"/><circle cx="262" cy="196" r="12" fill="#00C46F"/><circle cx="130" cy="180" r="12" fill="#00C46F"/><rect x="180" y="250" width="34" height="34" rx="8" fill="#FF4A3D"/>')],
   ['brand', 'Axiomyra brand and film', 'Branding and video', 'Our own logo, colours and launch teaser.', A('<rect width="400" height="300" fill="#EEEDFE"/><g transform="translate(18 32) skewY(-8)"><rect x="44" y="90" width="230" height="140" rx="14" fill="#9C95F0"/><rect x="66" y="74" width="230" height="140" rx="14" fill="#5DCAA5"/><rect x="88" y="58" width="230" height="140" rx="14" fill="#26215C"/><path d="M166 166l36-70 36 70" fill="none" stroke="#EEEDFE" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="202" cy="152" r="11" fill="#5DCAA5"/></g>')]];
 
+// id, name, kind, text. The first four are games and visual experiments, the rest are tools.
 const LAB = [
+  ['key-to-2027', 'The key to 2027', '3D and web', 'A 3D lock, cut open. Change the key and see which pin blocks it.'],
+  ['midnight-balls', 'Midnight Balls', 'Simulation', 'One ball keeps splitting inside a clock until the glass breaks.'],
+  ['double-drop', 'Double Drop', 'Simulation game', 'Every drop doubles the gumballs. Guess which one overflows the jar.'],
+  ['pause-cat', 'Pause Cat', 'Visual experiment', 'A cat you can only see while it moves. Pause it and it is gone.'],
   ['flood-lab', 'Flood Lab', 'GIS and 3D simulation', 'Build walls in a 3D valley, start the storm and see where the water goes.'],
   ['neural-playground', 'Neural Playground', 'AI and machine learning', 'A small neural network, written from scratch, learning as you watch.'],
   ['route-planner', 'Route Planner', 'Software and data science', 'Finds a much shorter round trip through 60 delivery stops.'],
   ['green-watch', 'Green Watch', 'GIS and remote sensing', 'Compares two images and measures where the forest has gone.'],
   ['login-guard', 'Login Guard', 'Cybersecurity', 'Finds three kinds of login attack hidden in an hour of logins.'],
   ['ask-docs', 'Ask Docs', 'Search and chatbots', 'Answers only from your documents, and says when it does not know.']];
-const lab = `<section class="band" id="open-source"><div class="in">
- <div class="top"><h2>Open code. Watch it work.</h2><a class="more" href="https://github.com/axiomyra">See all our code on GitHub</a></div>
- <p class="lead">Six free projects from our teams. They run on sample data, right in your browser.</p>
- <ul class="lab">${LAB.map(([id, n, k, t]) => `<li><a class="shot" href="https://axiomyra.github.io/${id}/" tabindex="-1" aria-hidden="true"><img src="media/${id}-page.jpg" width="960" height="640" alt="" loading="lazy"></a><h3>${n}</h3><p class="kind">${k}</p><p>${t}</p><p class="links"><a href="https://axiomyra.github.io/${id}/" aria-label="Try ${n}">Try it</a><a href="https://github.com/axiomyra/${id}" aria-label="${n} code on GitHub">Get the code</a></p></li>`).join('')}</ul>
+const PLAY = LAB.slice(0, 4), TOOLS = LAB.slice(4);
+const NUM = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][LAB.length] || LAB.length;
+const cards = (list, cls) => `<ul class="lab ${cls}">${list.map(([id, n, k, t]) => `<li><a class="shot" href="https://axiomyra.github.io/${id}/" tabindex="-1" aria-hidden="true"><img src="media/${id}-page.jpg" width="960" height="640" alt="" loading="lazy"></a><h3>${n}</h3><p class="kind">${k}</p><p>${t}</p><p class="links"><a href="https://axiomyra.github.io/${id}/" aria-label="Try ${n}">Try it</a><a href="https://github.com/axiomyra/${id}" aria-label="${n} code on GitHub">Get the code</a></p></li>`).join('')}</ul>`;
+const lab = full => `<section class="band" id="open-source"><div class="in">
+ <div class="top"><h2>Open source projects</h2><a class="more" href="https://github.com/axiomyra">See all our code on GitHub</a></div>
+ <p class="lead">${NUM} free projects from our teams. They run right in your browser, and the tools use sample data.</p>
+ ${full ? `<h3 class="group">Tools and simulations</h3>${cards(TOOLS, '')}<h3 class="group">Games and visual experiments</h3>${cards(PLAY, 'four')}` : cards([...PLAY, ...TOOLS], 'small')}
 </div></section>`;
+
+// Channel news. YouTube numbers come from website/data/channel.json (news.js writes it); js/site.js swaps in newer ones when GitHub has them.
+const LIVE = JSON.parse(fs.readFileSync(path.join(OUT, 'data', 'channel.json'), 'utf8')), count = n => n.toLocaleString('en-US');
+const when = d => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }).format(new Date(d)).replace(' at ', ', ') + ' UTC';
+const CLIPS = [ // YouTube id, cover, title, Instagram and Facebook views as read on 28 December 2026
+  ['NbEZzI3gUWc', 'half-charge', '2026 gave its last 1%', '4,996', '1.6K'],
+  ['BGHfqUNkBVU', 'lift', 'The lift to 2027 is overloaded', '2,298', '1.1K'],
+  ['mWb8O1_NYU8', 'elephant-chicks', 'Can 12 chicks lift an elephant?', '1,767', '5.4K']];
+const news = `<section class="band ink" id="news" data-read="${LIVE.read}"><div class="in newsroom"><div><h2>Our videos are finding an audience</h2>
+  <p class="big"><strong data-live="views">${count(LIVE.views)}</strong> views on YouTube since we opened the channel on 19 December 2026, across <span data-live="videos">${LIVE.videos}</span> videos.</p>
+  <div class="row"><a class="btn white" href="https://www.youtube.com/@axiomyra">Watch on YouTube</a></div>
+  <p class="fine">YouTube numbers read <span data-live="read">${when(LIVE.read)}</span>. Instagram and Facebook numbers read 28 December 2026.</p></div>
+ <ul class="clips">${CLIPS.map(([id, img, t, ig, fb]) => `<li><a href="https://www.youtube.com/shorts/${id}"><img src="media/${img}-cover.jpg" width="540" height="960" alt="" loading="lazy"><h3>${t}</h3></a><p><strong data-live="${id}">${count(LIVE.top[id])}</strong> on YouTube</p><p>${ig} on Instagram</p><p>${fb} on Facebook</p></li>`).join('')}</ul></div></section>`;
 
 const SITE = 'https://www.axiomyra.workers.dev';
 const ORG = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Axiomyra', url: SITE + '/', logo: SITE + '/media/logo-wordmark.png', email: 'axiomyra@gmail.com', slogan: 'One truth. Infinite possibilities.', sameAs: [...SOCIAL.map(s => s[1]), 'https://github.com/axiomyra'] });
@@ -130,7 +151,7 @@ const CTA = `<section class="band red"><div class="in top"><div><h2>Have somethi
 const follow = `<section class="band"><div class="in"><h2>Follow our work</h2><div class="social">${SOCIAL.map(([n, u, d]) => `<a href="${u}">${icon(d)}${n}</a>`).join('')}</div></div></section>`;
 const STEPS = `<ol class="steps">${[['Agree', 'We settle the goal, scope, price and deadline before work begins.'], ['Plan', 'A project manager sets milestones and brings in the right people.'], ['Build', 'You review the work in stages and can ask for changes early.'], ['Check', 'We test everything before we hand it to you.'], ['Support', 'You get documentation, training and help after launch.']].map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>`;
 
-page('index', 'Axiomyra', 'Axiomyra builds AI assistants, websites, apps, maps, cloud systems, design and marketing, with 22 departments in one company.', `
+page('index', 'AI, software, maps and design company | Axiomyra', 'Axiomyra builds AI assistants, websites, apps, maps, cloud systems, design and marketing, with 22 departments in one company.', `
 <section class="hero"><div class="words"><h1>Big ideas, built by one company</h1>
   <p class="lead">AI, software, maps, cloud, design and marketing. Axiomyra brings 22 departments to your project, so you never have to manage five suppliers.</p>
   <div class="row"><a class="btn" href="contact.html">Start a project</a><a class="btn line" href="work.html">Try our demos</a></div></div>
@@ -139,17 +160,19 @@ page('index', 'Axiomyra', 'Axiomyra builds AI assistants, websites, apps, maps, 
   <div class="ctl"><p id="say">Six lines, 22 departments, one company.</p><button type="button" id="pause">Pause</button></div></div>
  <script type="application/json" id="map">${JSON.stringify(MAP)}</script>
 </section>
+<a class="ticker" href="#news"><strong>Channel news</strong><span><span data-live="views">${count(LIVE.views)}</span> views on YouTube since 19 December</span></a>
 <section class="band"><div class="in">
- <div class="top"><h2>Six areas. Twenty-two departments.</h2><a class="more" href="services.html">See what each one does</a></div>
+ <div class="top"><h2>Six areas, 22 departments</h2><a class="more" href="services.html">See what each one does</a></div>
  <div class="routes">${GROUPS.map(g => `<div class="route" ${tone(g)}><div><h3><a href="services.html#${g[0]}">${g[1]}</a></h3><p>${g[2]}</p></div><ul>${g[4].map(d => `<li>${d[0]}</li>`).join('')}</ul></div>`).join('')}</div>
 </div></section>
-<section class="band blue"><div class="in">
- <div class="top"><h2>Don't take our word for it. Try it.</h2><a class="more" href="work.html">Open the portfolio</a></div>
+<section class="band soft"><div class="in">
+ <div class="top"><h2>Demos you can try</h2><a class="more" href="work.html">Open the portfolio</a></div>
  <p class="lead">Five working demos we built to show what we can do, plus our own brand.</p>
  <div class="works">${WORKS.map(w => `<a class="tilt" href="work.html#${w[0]}">${w[4]}<h3>${w[1]}</h3><p class="kind">${w[2]}</p><p>${w[3]}</p></a>`).join('')}</div>
 </div></section>
-${lab}
-<section class="band amber"><div class="in"><h2>You always know what happens next</h2>${STEPS}</div></section>
+${lab(false)}
+${news}
+<section class="band"><div class="in"><h2>You always know what happens next</h2>${STEPS}</div></section>
 ${follow}${CTA}`, THREE + '\n<script defer src="js/hero.js"></script>\n');
 
 page('services', 'Axiomyra services', 'All 22 Axiomyra departments: AI, data, GIS, software, apps, games, cloud, security, design, video, marketing, finance, HR and more.',
@@ -157,10 +180,10 @@ page('services', 'Axiomyra services', 'All 22 Axiomyra departments: AI, data, GI
   GROUPS.map(g => `<section class="area" ${tone(g)} id="${g[0]}"><div class="sign"><h2>${g[1]}</h2><p class="lead">${g[2]}</p><div class="row"><a class="btn" href="contact.html" data-pick="${g[3]}">Ask about this</a></div></div><ul class="deps">${g[4].map(d => `<li><h3>${d[0]}</h3><p>${d[1]}</p></li>`).join('')}</ul></section>`).join('') + CTA);
 
 const facts = o => `<dl>${Object.entries(o).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-const kase = (i, text, f, demo) => `<section class="band ${['', 'amber flip', '', 'blue flip', '', 'pink flip'][i]}" id="${WORKS[i][0]}"><div class="in case"><div><h2>${WORKS[i][1]}</h2><p>${text}</p>${facts(f)}</div><div class="demo">${demo}</div></div></section>`;
+const kase = (i, text, f, demo) => `<section class="band ${i % 2 ? 'soft flip' : ''}" id="${WORKS[i][0]}"><div class="in case"><div><h2>${WORKS[i][1]}</h2><p>${text}</p>${facts(f)}</div><div class="demo">${demo}</div></div></section>`;
 const why = (t, w) => `<button type="button" data-why="${w}">${t}</button>`, ok = (t, w) => `<button type="button" data-ok="${w}">${t}</button>`;
 page('work', 'Axiomyra portfolio', 'Try working demos by Axiomyra: a booking assistant, a 3D product page, a land change map, security training and a game.',
-  opening('Work you can try, not just look at', 'We built five demos to show our skills. They use sample businesses and sample data, and are not client projects. After those you will find our own brand and six open source projects.', `<div class="jump">${WORKS.map(w => `<a href="#${w[0]}">${w[1]}</a>`).join('')}<a href="#open-source">Open source</a></div>`) +
+  opening('Work you can try, not just look at', 'We built five demos to show our skills. They use sample businesses and sample data, and are not client projects. After those you will find our own brand and ' + NUM.toLowerCase() + ' open source projects.', `<div class="jump">${WORKS.map(w => `<a href="#${w[0]}">${w[1]}</a>`).join('')}<a href="#open-source">Open source</a></div>`) +
   kase(0, 'A clinic loses bookings when nobody picks up the phone. This assistant answers common questions, books a visit and knows when to bring in a person.', { Departments: 'AI, web development, UI/UX', 'Try it': 'Ask about prices, or type "dental on Friday"', 'Demo note': 'Follows a script. A live version would use an AI model and your calendar.' },
     `<div class="bar"><strong>Clinic assistant</strong><span>Demo</span></div><div class="chat" id="log" role="log" aria-label="Conversation" tabindex="0"></div><div class="bar"><div id="chips"></div></div><form class="send" id="ask"><input id="words" aria-label="Your message" placeholder="Type a message" autocomplete="off"><button class="btn">Send</button></form>`) +
   kase(1, 'Photos only show one side. A 3D product page lets a shopper turn the item, pick a colour and see it working before they buy.', { Departments: '3D animation, web development', 'Try it': 'Drag the lamp, or use the arrow keys', 'Demo note': 'The shop and the price are samples.' },
@@ -172,12 +195,12 @@ page('work', 'Axiomyra portfolio', 'Try working demos by Axiomyra: a booking ass
   kase(4, 'A small browser game made from two circles and one button. Easy to learn, hard to put down, and light enough to run on any phone.', { Departments: 'Game development, UI/UX', Controls: 'Tap, or press the space bar, to switch lanes', Goal: 'Collect green dots and avoid red blocks' },
     `<canvas id="ring" tabindex="0" role="img" aria-label="Ring Runner game. Press space to start and to switch lanes."></canvas>`) +
   kase(5, 'This one is real. We named the company, drew the logo, chose the colours and made the launch teaser shared on our social pages.', { Departments: 'Graphic design, video production', Made: 'Logo, covers for four platforms, team posters, teaser', Idea: 'One dot for one truth, 22 dots for 22 departments' },
-    `<div class="film"><video src="media/axiomyra-teaser.mp4" poster="media/teaser.jpg" controls playsinline preload="none" aria-label="Axiomyra launch teaser"></video><div><img src="media/logo-wordmark.png" alt="Axiomyra wordmark" loading="lazy"><ul aria-label="Brand colours">${["#26215C","#3C3489","#7F77DD","#EEEDFE","#5DCAA5"].map(c => `<li style="background:${c}"></li>`).join("")}</ul></div></div>`) + lab + CTA, THREE + '\n<script defer src="js/demos.js"></script>\n');
+    `<div class="film"><video src="media/axiomyra-teaser.mp4" poster="media/teaser.jpg" controls playsinline preload="none" aria-label="Axiomyra launch teaser"></video><div><img src="media/logo-wordmark.png" alt="Axiomyra wordmark" loading="lazy"><ul aria-label="Brand colours">${["#26215C","#3C3489","#7F77DD","#EEEDFE","#5DCAA5"].map(c => `<li style="background:${c}"></li>`).join("")}</ul></div></div>`) + lab(true) + CTA, THREE + '\n<script defer src="js/demos.js"></script>\n');
 
 page('about', 'About Axiomyra', 'Axiomyra is a technology and creative services company that plans, builds, tests and supports projects with 22 departments.',
   opening('One truth. Infinite possibilities.', 'An axiom is something so clearly true that everything else can be built on it. Ours is simple: good work starts with one team that takes full responsibility.') +
   `<section class="band"><div class="in split"><h2>Why we put 22 departments together</h2><div><p class="lead" style="margin-top:0">Projects often go wrong in the gaps: the designer never spoke to the developer, or nobody planned for security. We keep those people in one company.</p><p class="lead">You speak to one project manager. Behind them are the engineers, analysts, designers, marketers and support staff your project needs. We work locally and remotely with clients around the world.</p></div></div></section>
-<section class="band amber"><div class="in"><h2>How a project runs</h2>${STEPS}</div></section>
+<section class="band soft"><div class="in"><h2>How a project runs</h2>${STEPS}</div></section>
 <section class="band"><div class="in"><h2>Three ways to work with us</h2><dl class="hire"><div><dt>One task</dt><dd>A logo, a security check, a map or a single feature. Best when you know exactly what you need.</dd></div><div><dt>A complete project</dt><dd>We plan, design, build, test and launch it. Best when you have a goal and want one company responsible for it.</dd></div><div><dt>A remote team</dt><dd>Our people work alongside yours for as long as you need them. Best for ongoing work or extra skills.</dd></div></dl></div></section>` + follow + CTA);
 
 page('contact', 'Contact Axiomyra', 'Tell Axiomyra about your project and get questions, a plan and a quote in reply.',
@@ -187,7 +210,12 @@ page('contact', 'Contact Axiomyra', 'Tell Axiomyra about your project and get qu
   <div class="wide"><label for="about">About the project (required)</label><textarea id="about" required aria-describedby="about-err" placeholder="What should it do, and who is it for?"></textarea><p class="err" id="about-err"></p></div>
   <label for="when">Deadline (optional)<input id="when" placeholder="For example, end of March"></label><label for="budget">Budget range (optional)<input id="budget"></label>
   <div class="row wide"><button class="btn">Open as email</button><button class="btn line" type="button" id="copy">Copy brief</button></div><p class="wide" id="note" role="status"></p></form></div></section>
-<section class="band amber"><div class="in split"><h2>Common questions</h2><div>${[['How much does a project cost?', 'It depends on the size and the deadline. Send a short description and we reply with questions, a plan and a written quote. Asking costs nothing.'], ['Do you work with clients in other countries?', 'Yes. We work locally and remotely, with calls and updates online.'], ['I only have a rough idea. Is that enough?', 'Yes. Tell us the problem you want to solve and who it is for. We help you turn it into a clear plan.'], ['What happens after launch?', 'We hand over documentation and show you how everything works. You can also keep us on for support and improvements.']].map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` + follow);
+<section class="band soft"><div class="in split"><h2>Common questions</h2><div>${[['How much does a project cost?', 'It depends on the size and the deadline. Send a short description and we reply with questions, a plan and a written quote. Asking costs nothing.'], ['Do you work with clients in other countries?', 'Yes. We work locally and remotely, with calls and updates online.'], ['I only have a rough idea. Is that enough?', 'Yes. Tell us the problem you want to solve and who it is for. We help you turn it into a clear plan.'], ['What happens after launch?', 'We hand over documentation and show you how everything works. You can also keep us on for support and improvements.']].map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` + follow);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${FILES.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log('Wrote 5 pages,', COUNT, 'departments,', WORKS.length, 'portfolio pieces');
+// Shown for a mistyped address. Links start with / because the wrong address can be at any depth.
+fs.writeFileSync(path.join(OUT, '404.html'), `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Axiomyra</title><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site.css"></head>
+<body><main class="band"><div class="in"><h1>Page not found</h1><p class="lead">This address does not exist.</p><div class="row"><a class="btn" href="/">Go to the home page</a></div></div></main></body></html>
+`);
+console.log('Wrote 5 pages and the 404 page,', COUNT, 'departments,', WORKS.length, 'portfolio pieces,', LAB.length, 'open source projects');

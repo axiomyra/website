@@ -20,7 +20,11 @@ The demos use sample businesses and sample data. They are not client projects.
 
 ## Open source projects
 
-The site also shows six free projects: [Flood Lab](https://github.com/axiomyra/flood-lab), [Login Guard](https://github.com/axiomyra/login-guard), [Route Planner](https://github.com/axiomyra/route-planner), [Ask Docs](https://github.com/axiomyra/ask-docs), [Green Watch](https://github.com/axiomyra/green-watch) and [Neural Playground](https://github.com/axiomyra/neural-playground).
+The site also shows ten free projects: [The key to 2027](https://github.com/axiomyra/key-to-2027), [Midnight Balls](https://github.com/axiomyra/midnight-balls), [Double Drop](https://github.com/axiomyra/double-drop), [Pause Cat](https://github.com/axiomyra/pause-cat), [Flood Lab](https://github.com/axiomyra/flood-lab), [Login Guard](https://github.com/axiomyra/login-guard), [Route Planner](https://github.com/axiomyra/route-planner), [Ask Docs](https://github.com/axiomyra/ask-docs), [Green Watch](https://github.com/axiomyra/green-watch) and [Neural Playground](https://github.com/axiomyra/neural-playground).
+
+## Channel news
+
+The home page shows our public YouTube numbers with the time they were read. `news.js` reads them, and a GitHub Action runs it about once an hour. If a read fails, the last numbers and their date stay.
 
 ## How it is built
 
@@ -38,6 +42,7 @@ The site also shows six free projects: [Flood Lab](https://github.com/axiomyra/f
 | `website-source/build.js` | Writes the five HTML pages |
 | `website-source/media.js` | Makes the web copies of the project videos |
 | `website-source/shots.js` | Takes the project pictures and the sharing picture |
+| `website-source/news.js` | Reads the YouTube numbers |
 | `website-source/serve.js` | Opens the site on your own computer |
 
 ## Run it on your computer

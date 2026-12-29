@@ -1,0 +1,23 @@
+# Goes to .github/workflows/channel-numbers.yml in github.com/axiomyra/website
+name: Channel numbers
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: channel-numbers
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node website-source/news.js
+      - run: |
+          git add website/data/channel.json
+          git diff --cached --quiet && exit 0
+          git config user.name "Axiomyra"
+          git config user.email "axiomyra@users.noreply.github.com"
+          git commit -m "Update channel numbers"
+          git push
