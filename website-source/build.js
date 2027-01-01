@@ -104,7 +104,7 @@ const news = `<section class="band ink" id="news" data-read="${LIVE.read}"><div 
  <ul class="clips">${CLIPS.map(([id, img, t, ig, fb]) => `<li><a href="https://www.youtube.com/shorts/${id}"><img src="media/${img}-cover.jpg" width="540" height="960" alt="" loading="lazy"><h3>${t}</h3></a><p><strong data-live="${id}">${count(LIVE.top[id])}</strong> on YouTube</p><p>${ig} on Instagram</p><p>${fb} on Facebook</p></li>`).join('')}</ul></div></section>`;
 
 const SITE = 'https://www.axiomyra.workers.dev';
-const ORG = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Axiomyra', url: SITE + '/', logo: SITE + '/media/logo-wordmark.png', email: 'axiomyra@gmail.com', slogan: 'One truth. Infinite possibilities.', sameAs: [...SOCIAL.map(s => s[1]), 'https://github.com/axiomyra'] });
+const ORG = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Axiomyra', url: SITE + '/', logo: SITE + '/media/logo-wordmark.png', email: 'axiomyra@gmail.com', slogan: 'One truth. Infinite possibilities.', sameAs: [...SOCIAL.map(s => s[1]), 'https://github.com/axiomyra', 'https://www.tiktok.com/@axiomyra'] });
 const FILES = [];
 const page = (file, title, desc, body, scripts = '') => {
   const link = SITE + (file === 'index' ? '/' : '/' + file); FILES.push(link);
@@ -160,7 +160,7 @@ page('index', 'AI, software, maps and design company | Axiomyra', 'Axiomyra buil
   <div class="ctl"><p id="say">Six lines, 22 departments, one company.</p><button type="button" id="pause">Pause</button></div></div>
  <script type="application/json" id="map">${JSON.stringify(MAP)}</script>
 </section>
-<a class="ticker" href="#news"><strong>Channel news</strong><span><span data-live="views">${count(LIVE.views)}</span> views on YouTube since 19 December</span></a>
+<a class="ticker" href="#news"><strong>Channel news</strong><span><span data-live="views">${count(LIVE.views)}</span> views on YouTube since 19 December 2026</span></a>
 <section class="band"><div class="in">
  <div class="top"><h2>Six areas, 22 departments</h2><a class="more" href="services.html">See what each one does</a></div>
  <div class="routes">${GROUPS.map(g => `<div class="route" ${tone(g)}><div><h3><a href="services.html#${g[0]}">${g[1]}</a></h3><p>${g[2]}</p></div><ul>${g[4].map(d => `<li>${d[0]}</li>`).join('')}</ul></div>`).join('')}</div>
